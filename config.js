@@ -1,18 +1,72 @@
-// LixeyBotz-MD - dummy config. Ganti dengan data kamu sendiri.
-global.owner = ['6280000000000']
-global.numberowner = '6280000000000'
-global.botNumber = '6280000000000'
-global.nameowner = 'Your Name'
-global.mods = []
-global.prems = []
-global.namebot = 'LixeyBotz-MD'
-global.author = 'Lixey'
-global.packname = 'LixeyBotz-MD'
-global.lixeyKey = 'YOUR_API_KEY'
-global.apikey = 'YOUR_API_KEY'
-global.api = 'https://api.lixey.app'
-global.gc = 'https://chat.whatsapp.com/YOUR_GROUP_LINK'
-global.instagram = 'https://instagram.com/yourusername'
-global.prefix = './#'
-global.qris = 'YOUR_QRIS_URL'
-global.sessionName = 'session'
+const __filename = import.meta.filename;
+
+// Timezone bot. Bukan pembacaan konfigurasi dari environment.
+process.env.TZ = 'Asia/Jakarta';
+
+// ===== LixeyBotz =====
+// Semua konfigurasi bot ditulis di file ini. Jangan pakai .env.
+global.owner = ['628xxxxxxxxxx']; // nomor owner, format 62xxx. Bisa lebih dari satu.
+global.mods = ['628xxxxxxxxxx'];
+global.prems = ['628xxxxxxxxxx'];
+global.nameowner = '';
+global.numberowner = '628xxxxxxxxxx';
+global.mail = '';
+global.gc = ''; // link grup
+global.wm = '© LixeyBotz';
+global.wait = '_*Tunggu sedang di proses...*_';
+global.eror = '_*Gagal memproses perintah.*_\nCoba lagi sebentar, atau laporkan ke owner.';
+global.stiker_wait = '*⫹⫺ Stiker sedang dibuat...*';
+global.qris = '';
+global.thumb = ''; // kosong = pakai media/banner.png
+global.packname = 'LixeyBotz';
+global.author = 'LixeyBotz';
+global.maxwarn = '3';
+global.lapor = false;
+global.groupLapor = '';
+global.sewaGroupLink = '';
+global.sewaMaxGroupsPerUser = 20;
+global.sewaGroupJid = '';
+global.sewaExpireWarnMinutes = 1;
+global.idchannel = [];
+global.autobio = false;
+global.antiporn = false;
+global.prefix = './#';
+global.port = 0; // 0 = port acak. Isi angka jika panel butuh port tetap.
+
+// Limit user gratis. Premium, owner, dan nomor di global.prems tidak memakai limit.
+global.limitAwal = 50; // limit saat user pertama kali tercatat
+global.limitHarian = 50; // reset setiap hari 00.00 WIB
+
+// Contoh harga premium. Ubah nama, hari, dan harga sesuai kebutuhan.
+// hari: 0 = permanen.
+global.hargaPrem = [
+  { nama: '1 Hari', hari: 1, harga: 2000 },
+  { nama: '7 Hari', hari: 7, harga: 10000 },
+  { nama: '30 Hari', hari: 30, harga: 25000 },
+  { nama: 'Permanen', hari: 0, harga: 50000 },
+];
+
+// API Lixey
+global.lixeyKey = '';
+global.lixeyBase = 'https://api.lixey.app';
+
+// Sisa kompatibilitas template yang sudah tidak dipakai untuk API luar.
+
+import fs from 'fs';
+import chalk from 'chalk';
+import { pathToFileURL } from 'url';
+let file = import.meta.filename;
+fs.unwatchFile(file);
+global.botNumber = '628xxxxxxxxxx'; // nomor WhatsApp bot
+global.instagram = '';
+global.spam = false;
+global.gcspam = false;
+global.aksesKey = global.lixeyKey;
+global.APIs = { lixey: global.lixeyBase };
+global.APIKeys = { [global.lixeyBase]: global.lixeyKey };
+
+fs.watchFile(file, async () => {
+  fs.unwatchFile(file);
+  console.log(chalk.redBright("Update 'config.js', harap bot di restart!"));
+  await import(pathToFileURL(file).href + '?update=' + Date.now());
+});
