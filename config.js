@@ -8,7 +8,7 @@ process.env.TZ = 'Asia/Jakarta';
 global.owner = ['628xxxxxxxxxx']; // nomor owner, format 62xxx. Bisa lebih dari satu.
 global.mods = ['628xxxxxxxxxx'];
 global.prems = ['628xxxxxxxxxx'];
-global.nameowner = '';
+global.nameowner = 'Felix';
 global.numberowner = '628xxxxxxxxxx';
 global.mail = '';
 global.gc = ''; // link grup
@@ -47,7 +47,7 @@ global.hargaPrem = [
 ];
 
 // API Lixey
-global.lixeyKey = '';
+global.lixeyKey = 'ISI_API_KEY_LIXEY_KAMU';
 global.lixeyBase = 'https://api.lixey.app';
 
 // Sisa kompatibilitas template yang sudah tidak dipakai untuk API luar.

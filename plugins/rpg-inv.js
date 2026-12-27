@@ -82,7 +82,7 @@ let handler = async (m, { conn, args }) => {
 `
   
 
-conn.fakeReply(m.chat, capt, 'your-email@example.com', 'Inventory', 'status@broadcast')
+conn.fakeReply(m.chat, capt, '0@s.whatsapp.net', 'Inventory', 'status@broadcast')
 }
 
 handler.help = ['inventory *@user*']

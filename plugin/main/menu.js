@@ -70,28 +70,30 @@ let handler = async (m, { conn, usedPrefix: _p, args = [] }) => {
   const uptime = clockString(process.uptime() * 1000)
   const { cats, keys } = collectCategories()
 
-  const before = `Hi ${name}\nSaya *LixeyBotz*, asisten WhatsApp yang memakai API Lixey.\n\n◦ *Library:* zapo-js\n◦ *API:* api.lixey.app\n\n┌  ◦ Uptime : ${uptime}\n│  ◦ Tanggal : ${date}\n│  ◦ Waktu : ${time}\n└  ◦ Prefix : *[ ${_p} ]*`
-  const after = `*Note:* Ketik ${_p}menu <kategori> untuk menu spesifik\nContoh: ${_p}menu tools\nⓅ = premium · Ⓛ = pakai limit, angka = biaya\nCek premium: ${_p}buyprem · ${_p}cekprem · ${_p}premium`
+  const jam=d.getHours(); const sapaan=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<19?'Selamat sore':'Selamat malam'
+  const user=global.db?.data?.users?.[m.sender]||{}; const ownerNums=[global.numberowner,...(global.owner||[])].map(x=>String(Array.isArray(x)?x[0]:x).replace(/[^0-9]/g,'')); const isOwner=ownerNums.includes(m.sender.split('@')[0]); const isPrem=isOwner||user.premium||Number(user.premiumTime)>Date.now()
+  const status=isOwner?'Owner 👑':isPrem?'Premium 👑':'Gratis'; const limit=isOwner||isPrem?'∞':(user.limit??50); const total=Object.values(global.plugins||{}).filter(p=>p&&!p.disabled).length
+  const before = `╭─「 ${global.wm||'© LixeyBotz'} 」\n│\n│ ${sapaan}, ${name} 👋\n│ Status : ${status}\n│ Limit  : ${limit}\n│ Owner  : ${global.nameowner||'Owner'}\n│ Uptime : ${uptime}\n│\n│ 📅 ${date}\n│ 🕖 ${time} WIB · Prefix [ ${_p} ]\n╰──────────────────`
+  const after = `Ⓟ = premium`
 
   const renderCategory = (tag) => {
-    let out = `┌  ◦ *${LABELS[tag] || ('MENU ' + tag.toUpperCase())}*\n`
+    let out = `╭─「 ${tag.toUpperCase()} 」\n│\n`
     const seen = new Set()
     for (const item of cats.get(tag) || []) {
       const cmd = item.prefix ? item.help : _p + item.help
       if (seen.has(cmd)) continue
       seen.add(cmd)
-      const cost = item.limit === true ? 1 : Number(item.limit)
-      const limitMark = cost > 0 ? ` (Ⓛ${cost})` : ''
-      out += `│  ◦ ${cmd}${limitMark}${item.premium ? ' (Ⓟ)' : ''}\n`
+      out += `│ ◦ ${cmd}${item.premium ? ' (Ⓟ)' : ''}\n`
     }
-    return out + '└  \n'
+    return out + '│\n╰──────────────────\n'
   }
 
   let text
   if (!teks) {
-    text = `${before}\n\n┌  ◦ *DAFTAR MENU*\n`
-    for (const tag of keys) text += `│  ◦ ${_p}menu ${tag} (${cats.get(tag).length})\n`
-    text += `│  ◦ ${_p}menu all\n└  \n\n${after}`
+    const EMOJI={ai:'🧠',tools:'🛠️',anime:'🎌',music:'🎵',premium:'👑',downloader:'⬇️',search:'🔍',sticker:'🎨',fun:'🎉',game:'🎮',games:'🎮',group:'👥',info:'ℹ️',islamic:'🕌',maker:'🖼️',canvas:'🎨',film:'🎬',drama:'📺',owner:'👑',main:'🏠',rpg:'⚔️',nsfw:'🔞',converter:'🔄',uploader:'⬆️',farming:'🌾',stalker:'🕵️',store:'🛒',internet:'🌐',database:'🗄️',xp:'⭐',news:'📰',quotes:'💬',voice:'🎙️',image:'🖼️',github:'🐙',absen:'📋',econ:'💰',user:'👤',advanced:'⚙️',kerang:'🐚',stalk:'🕵️',shortlink:'🔗',rpgG:'⚔️'}
+    text = `${before}\n\n╭─「 POPULER 」\n│ ◦ ${_p}ai    ◦ ${_p}tt    ◦ ${_p}sticker\n╰─ Coba langsung, tanpa menu\n\n╭─「 KATEGORI 」\n`
+    for (const tag of keys) text += `│ ${EMOJI[tag]||'◦'} ${_p}menu ${tag.toUpperCase().padEnd(12)} ${String(cats.get(tag).length).padStart(3)} fitur\n`
+    text += `╰─ Total: ${total.toLocaleString('id-ID')} command`
   } else if (teks === 'all') {
     text = before + '\n\n' + keys.map(renderCategory).join('\n') + '\n' + after
   } else if (cats.has(teks) && cats.get(teks).length) {
@@ -101,8 +103,8 @@ let handler = async (m, { conn, usedPrefix: _p, args = [] }) => {
   }
 
   const bannerCandidates = [
-    path.join(__dirname, '../media/banner.png'),
-    path.join(__dirname, '../../media/banner.png'),
+    path.join(__dirname, '../media/system/menu.jpg'),
+    path.join(__dirname, '../../media/system/menu.jpg'),
   ]
   const bannerPath = bannerCandidates.find(p => fs.existsSync(p))
   const image = bannerPath ? fs.readFileSync(bannerPath)

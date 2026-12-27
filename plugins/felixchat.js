@@ -11,6 +11,6 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 handler.help = ['felixchat <teks>']
 handler.tags = ['ai']
-handler.command = /^(felixchat|Lixey)$/i
+handler.command = /^(felixchat|felix)$/i
 handler.limit = 10
 export default handler

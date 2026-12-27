@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Teks yang ditulis",
-      "example": "Halo Lixey"
+      "example": "Halo Felix"
     }
   ],
   "variants": [
@@ -32,7 +32,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Teks yang ditulis",
-          "example": "Halo Lixey"
+          "example": "Halo Felix"
         }
       ]
     }

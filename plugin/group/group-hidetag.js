@@ -13,7 +13,7 @@ let handler = async (m, { conn, text, usedPrefix, command, participants }) => {
 
     const fkontak = {
         key: {
-            participants: "your-email@example.com",
+            participants: "0@s.whatsapp.net",
             remoteJid: "status@broadcast",
             fromMe: false,
             id: "Halo"
@@ -23,7 +23,7 @@ let handler = async (m, { conn, text, usedPrefix, command, participants }) => {
                 vcard: `BEGIN:VCARD\nVERSION:3.0\nN:Sy;Bot;;;\nFN:y\nitem1.TEL;waid=${m.sender.split('@')[0]}:${m.sender.split('@')[0]}\nitem1.X-ABLabel:Ponsel\nEND:VCARD`
             }
         },
-        participant: "your-email@example.com"
+        participant: "0@s.whatsapp.net"
     }
 
     if (/image|video|audio/.test(mime)) {

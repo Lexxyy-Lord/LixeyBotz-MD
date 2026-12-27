@@ -22,7 +22,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Nama pemain",
-      "example": "Lixey"
+      "example": "Felix"
     },
     {
       "name": "globalNo",
@@ -80,7 +80,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Nama pemain",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "globalNo",

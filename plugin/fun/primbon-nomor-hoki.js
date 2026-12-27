@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "nomor",
-      "example": "0800000000000"
+      "example": "081234567890"
     }
   ],
   "variants": [
@@ -32,7 +32,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "nomor",
-          "example": "0800000000000"
+          "example": "081234567890"
         }
       ]
     }

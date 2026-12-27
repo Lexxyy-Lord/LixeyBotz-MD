@@ -25,7 +25,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       `• \`${usedPrefix + command} @user <jumlah>\`\n` +
       `• Reply pesan user dengan \`${usedPrefix + command} <jumlah>\`\n\n` +
       `📌 *Contoh:*\n` +
-      `\`${usedPrefix + command} @628xxxxxxxxxx 5000\``
+      `\`${usedPrefix + command} @628123456789 5000\``
     );
   }
 

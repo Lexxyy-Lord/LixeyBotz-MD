@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Nama (huruf saja)",
-      "example": "Lixey"
+      "example": "felix"
     }
   ],
   "variants": [
@@ -32,7 +32,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Nama (huruf saja)",
-          "example": "Lixey"
+          "example": "felix"
         }
       ]
     }

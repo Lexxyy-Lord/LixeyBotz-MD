@@ -38,7 +38,7 @@
 //     });
 // };
 
-// const groupJid = 'your-email@example.com'; //di ganti dengan Jid grub kamu! di dapat dari (=> m)
+// const groupJid = '120363216901617825@g.us'; //di ganti dengan Jid grub kamu! di dapat dari (=> m)
 
 // if (global.conn) {
 //     scheduleSendDatabase(global.conn, groupJid);

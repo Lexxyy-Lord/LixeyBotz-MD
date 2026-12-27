@@ -23,7 +23,7 @@ const spec = {
       "required": false,
       "in": "body",
       "description": "Nama pack stiker",
-      "example": "Lixey Pack"
+      "example": "Felix Pack"
     },
     {
       "name": "publisher",
@@ -31,7 +31,7 @@ const spec = {
       "required": false,
       "in": "body",
       "description": "Nama publisher",
-      "example": "Lixey"
+      "example": "Felix"
     }
   ],
   "variants": [
@@ -58,7 +58,7 @@ const spec = {
           "required": false,
           "in": "body",
           "description": "Nama pack stiker",
-          "example": "Lixey Pack"
+          "example": "Felix Pack"
         },
         {
           "name": "publisher",
@@ -66,7 +66,7 @@ const spec = {
           "required": false,
           "in": "body",
           "description": "Nama publisher",
-          "example": "Lixey"
+          "example": "Felix"
         }
       ]
     }

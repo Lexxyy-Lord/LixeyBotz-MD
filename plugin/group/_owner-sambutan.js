@@ -1,6 +1,6 @@
-// // const owner1 = 'your-email@example.com';
+// // const owner1 = '6281289694906@s.whatsapp.net';
 // // const owner2 = '@s.whatsapp.net';
-// const owner3 = 'your-email@example.com';
+// const owner3 = '62895628117900@s.whatsapp.net';
 // // const owner4 = '@s.whatsapp.net';
 
 // // variabel di atas di isi nomor yang ingin di buat sambutan, ganti sama nomor kalian!
@@ -32,7 +32,7 @@
 //     case `${owner3}`:
 //       messageText = "📣 *Perhatian semua* 📣, admin lixeybotz telah datang, beri hormat semua!!!";
 //       break;
-//     // case "your-email@example.com":
+//     // case "6289660386999@s.whatsapp.net":
 //     //   messageText = "📣 *Perhatian semua*, Owner hytam datang";
 //     //   break;  
 //   }

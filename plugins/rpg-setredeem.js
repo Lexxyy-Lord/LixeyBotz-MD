@@ -91,7 +91,7 @@ CLAIM DENGAN CARA:
   const q = {
     "key": {
       "remoteJid": "status@broadcast",
-      "participant": "your-email@example.com",
+      "participant": "0@s.whatsapp.net",
       "fromMe": false,
       "id": ""
     },

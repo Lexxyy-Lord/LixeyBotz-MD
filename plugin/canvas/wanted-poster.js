@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Nama buronan",
-      "example": "Lixey"
+      "example": "Felix"
     },
     {
       "name": "bounty",
@@ -56,7 +56,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Nama buronan",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "bounty",

@@ -17,7 +17,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 
   if (!who && !text) {
-    throw `Format salah!\n\nContoh penggunaan:\n*${usedPrefix + command} @user* (tag/balas pesan)\n*${usedPrefix + command} 628xxxxxxxxxx*\n*${usedPrefix + command} 1203633...g.us* (untuk unban grup)`;
+    throw `Format salah!\n\nContoh penggunaan:\n*${usedPrefix + command} @user* (tag/balas pesan)\n*${usedPrefix + command} 628123456789*\n*${usedPrefix + command} 1203633...g.us* (untuk unban grup)`;
   }
 
   if (!who && text) {

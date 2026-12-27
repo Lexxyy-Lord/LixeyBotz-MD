@@ -1060,9 +1060,9 @@ export default {
                     try {
                         const groupLink =
                             global.gc ||
-                            'https://chat.whatsapp.com/FtqsG7AFyNlCGQbLrNLh55?mode=gi_t'
+                            'https://chat.whatsapp.com/D9BJ0suPlmd8xhhaPrgPgU?s=cl&p=a&iam=2'
                         const ownerNumber = String(
-                            global.numberowner || '628xxxxxxxxxx',
+                            global.numberowner || (Array.isArray(global.owner)?global.owner[0]:'') || '',
                         ).replace(/^\+/, '')
                         await this.sendMessage(m.chat, {
                           text: `Halo kak, bot ini khusus grup. Kakak bisa masuk ke grup bot untuk menggunakannya, ya.
@@ -1624,7 +1624,7 @@ Untuk mematikan fitur ini, ketik
     }
 }
 
-global.dfail = (type, m, conn) => {
+global.dfail = async (type, m, conn) => {
   let msg = {
     rowner: "Perintah ini hanya dapat digunakan oleh _*OWWNER!1!1!*_",
     owner: "Perintah ini hanya dapat digunakan oleh _*Owner Bot*_!",
@@ -1637,10 +1637,14 @@ global.dfail = (type, m, conn) => {
     admin: "Perintah ini hanya untuk *Admin* grup!",
     botAdmin: "Jadikan bot sebagai *Admin* untuk menggunakan perintah ini!",
     unreg:
-      "Silahkan daftar untuk menggunakan fitur ini dengan cara mengetik:\n\n*#daftar nama.umur*\n\nContoh: *#daftar Mansur.16*",
+      "Silahkan daftar untuk menggunakan fitur ini dengan cara mengetik:\n\n*#daftar nama.umur*\n\nContoh: *#daftar Lixey.22*",
     restrict: "Fitur ini di *disable*!",
   }[type];
-  if (msg) return m.reply(msg);
+  if (msg) {
+    const peta={rowner:'khusus-owner',owner:'khusus-owner',mods:'khusus-owner',premium:'premium',group:'khusus-grup',private:'khusus-grup',admin:'khusus-grup',botAdmin:'khusus-grup',unreg:'daftar',rpg:'gagal',nsfw:'gagal',restrict:'gagal'}
+    const judul={rowner:'👑 KHUSUS OWNER',owner:'👑 KHUSUS OWNER',mods:'👑 KHUSUS OWNER',premium:'👑 PREMIUM',group:'👥 KHUSUS GRUP',private:'👥 KHUSUS GRUP',admin:'👥 KHUSUS GRUP',botAdmin:'👥 KHUSUS GRUP',unreg:'📝 DAFTAR DULU',rpg:'⚠️ GAGAL',nsfw:'⚠️ GAGAL',restrict:'⚠️ GAGAL'}
+    try { const {kirimSistem}=await import('./lib/systemMsg.js'); return kirimSistem(conn||global.conn,m.chat,peta[type]||'gagal',judul[type]||'⚠️ GAGAL',msg,'Ketik .menu buat fitur lain.',m) } catch { return m.reply(msg) }
+  }
 };
 
 import fs from 'fs'

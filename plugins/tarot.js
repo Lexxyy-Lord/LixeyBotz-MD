@@ -14,7 +14,7 @@ const spec = {
       "required": false,
       "in": "query",
       "description": "Nama pemilik ramalan",
-      "example": "Lixey"
+      "example": "Felix"
     },
     {
       "name": "card",
@@ -48,7 +48,7 @@ const spec = {
           "required": false,
           "in": "query",
           "description": "Nama pemilik ramalan",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "card",

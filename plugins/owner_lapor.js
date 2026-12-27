@@ -40,7 +40,7 @@ export default handler;
 //         let teks = `*PEMBELIAN API!*\n\nDari : *@${m.sender.split`@`[0]}*\n\nPAKET & USERNAME : ${text}\n`;
 //
 //         // Mendapatkan data grup
-//         let groupId = 'your-email@example.com'; // ID grup
+//         let groupId = '120363361439264023@g.us'; // ID grup
 //         let groupMetadata = await conn.groupMetadata(groupId);
 //         let participants = groupMetadata.participants.map(p => p.id); // Mendapatkan semua anggota grup
 //

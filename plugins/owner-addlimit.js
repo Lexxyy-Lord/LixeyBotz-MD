@@ -1,13 +1,5 @@
 import * as zapo from '../lib/simple.js';
- /* 
-Script By Reelly XD
-   YT: 
-   IG: 
-Buy Script? 
-   WA: +62 857-0436-85323
-   TELE: t.me/rely_xd
-   Github: github.com/ReellyXD
-*/
+ 
 
 
 

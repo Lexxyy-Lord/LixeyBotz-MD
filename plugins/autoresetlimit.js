@@ -49,11 +49,11 @@ let handler = async (m, { conn, args, command }) => {
 };
 
 
-function resetLimit(conn, lim) {
+async function resetLimit(conn, lim) {
     try {
         let list = Object.entries(global.db.data.users);
         list.map(([user, data]) => (Number(data.limit = lim)));
-        conn.reply('your-email@example.com', `*Limit berhasil direset ${lim} / user*`, null); // Kirim info ke grup tertentu
+        for (const jid of Object.keys(conn.chats||{}).filter(j=>j.endsWith('@g.us'))) { try { await conn.reply(jid, `*Limit berhasil direset ${lim} / user*`, null) } catch {} }
     } catch (e) {
         console.log(e);
         throw e;
@@ -108,7 +108,7 @@ function cancelScheduledReset() {
     }
 }
 
-handler.help = ['resetauto'].map(v => 'on/off' + v);
+handler.help = ['resetauto on/off'];
 handler.tags = ['owner'];
 handler.command = /^(resetauto|rli)$/i;
 

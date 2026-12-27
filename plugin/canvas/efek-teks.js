@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Teks yang dibuat efek",
-      "example": "Lixey"
+      "example": "Felix"
     },
     {
       "name": "style",
@@ -64,7 +64,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Teks yang dibuat efek",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "url",
@@ -106,7 +106,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Teks yang dibuat efek",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "url",
@@ -148,7 +148,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Teks yang dibuat efek",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "style",

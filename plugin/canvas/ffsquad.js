@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Nama pemain 1",
-      "example": "Lixey"
+      "example": "Felix"
     },
     {
       "name": "name2",
@@ -56,7 +56,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Nama pemain 1",
-          "example": "Lixey"
+          "example": "Felix"
         },
         {
           "name": "name2",

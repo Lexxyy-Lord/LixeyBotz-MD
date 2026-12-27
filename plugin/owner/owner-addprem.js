@@ -4,12 +4,12 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   let who
   if (m.isGroup) {
     if (!m.mentionedJid?.[0] && !String(text || '').includes('|') && !/perm|permanen/i.test(text || '')) {
-      return conn.reply(m.chat, `Tag orangnya atau ketik nomor!\n\n*Contoh:*\n${usedPrefix}addprem @tag|30\n${usedPrefix}addprem 628xxxxxxxxxx|30\n${usedPrefix}addprem 628xxxxxxxxxx|perm`, m)
+      return conn.reply(m.chat, `Tag orangnya atau ketik nomor!\n\n*Contoh:*\n${usedPrefix}addprem @tag|30\n${usedPrefix}addprem 628234567890|30\n${usedPrefix}addprem 628234567890|perm`, m)
     }
     who = m.mentionedJid?.[0] || (String(text).split('|')[0].replace(/[^0-9]/g, '') + '@s.whatsapp.net')
   } else {
     if (!String(text || '').includes('|')) {
-      return conn.reply(m.chat, `Format salah!\n\n*Contoh:*\n${usedPrefix}addprem 628xxxxxxxxxx|30\n${usedPrefix}addprem 628xxxxxxxxxx|perm`, m)
+      return conn.reply(m.chat, `Format salah!\n\n*Contoh:*\n${usedPrefix}addprem 628234567890|30\n${usedPrefix}addprem 628234567890|perm`, m)
     }
     who = String(text).split('|')[0].replace(/[^0-9]/g, '') + '@s.whatsapp.net'
   }
@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   const permanent = /^(perm|permanen|0)$/i.test(rawDays.trim())
   const days = permanent ? 0 : parseInt(rawDays, 10)
   if (!permanent && (!days || days < 1)) {
-    return conn.reply(m.chat, `Masukkan jumlah hari, atau *perm* untuk permanen.\n\n*Contoh:*\n${usedPrefix}addprem @tag|30\n${usedPrefix}addprem 628xxxxxxxxxx|perm`, m)
+    return conn.reply(m.chat, `Masukkan jumlah hari, atau *perm* untuk permanen.\n\n*Contoh:*\n${usedPrefix}addprem @tag|30\n${usedPrefix}addprem 628234567890|perm`, m)
   }
 
   if (isOwnerNumber(who) || isPremNumber(who)) {

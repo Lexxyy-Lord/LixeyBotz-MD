@@ -14,7 +14,7 @@ const spec = {
       "required": true,
       "in": "query",
       "description": "Username profil",
-      "example": "Lixey"
+      "example": "felix"
     },
     {
       "name": "bio",
@@ -72,7 +72,7 @@ const spec = {
           "required": true,
           "in": "query",
           "description": "Username profil",
-          "example": "Lixey"
+          "example": "felix"
         },
         {
           "name": "bio",

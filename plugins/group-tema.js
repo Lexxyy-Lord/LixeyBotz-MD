@@ -273,7 +273,7 @@ async function uploadWallpaper(client, rawBuffer) {
   const token = fileEncSha256.toString('base64url')
   for (const entry of mediaConn.hosts) {
     const host = entry.hostname || entry
-    const url = `https://${host}/mms/chat-wallpaper-image/${encodeURIComponent(token)}?auth=${encodeURIComponent(mediaConn.auth)}&token=YOUR_API_KEY
+    const url = `https://${host}/mms/chat-wallpaper-image/${encodeURIComponent(token)}?auth=${encodeURIComponent(mediaConn.auth)}&token=${encodeURIComponent(token)}`
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/octet-stream', Origin: 'https://web.whatsapp.com' },
