@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-12-25T22:17:08.579Z",
+  "total": 901,
+  "excluded": 32,
+  "usable": 869,
+  "variantGroups": 28,
+  "variantPaths": 65,
+  "removedGenerated": 0,
+  "created": 751,
+  "skippedManualGroups": 75,
+  "excludedList": [
+    {
+      "path": "/api/cookie-based/dipastebin",
+      "command": "dipastebin",
+      "method": "GET",
+      "reason": "Kategori cookie-based: butuh cookie akun, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/cookie-based/logo-ai",
+      "command": "logo-ai",
+      "method": "GET",
+      "reason": "Kategori cookie-based: butuh cookie akun, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/downloader/pinterest-cookie",
+      "command": "downloader-pinterest-cookie",
+      "method": "POST",
+      "reason": "Butuh parameter cookie, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/downloader/weibo-cookie",
+      "command": "weibo-cookie",
+      "method": "POST",
+      "reason": "Butuh parameter cookie, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/bypass/deepseek-chat",
+      "command": "deepseek-chat",
+      "method": "GET",
+      "reason": "Bypass/solver proof-of-work, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/emailnator",
+      "command": "emailnator",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/ghostinbox-gmail",
+      "command": "ghostinbox-gmail",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/jultempmail",
+      "command": "jultempmail",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-3in1",
+      "command": "tempmail-3in1",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-disposable",
+      "command": "farming-tempmail-disposable",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-io",
+      "command": "tempmail-io",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-is",
+      "command": "tempmail-is",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-mnx",
+      "command": "tempmail-mnx",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-org",
+      "command": "tempmail-org",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-owens",
+      "command": "tempmail-owens",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tempmail-plus",
+      "command": "tempmail-plus",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/farming/tinyhost-tempmail",
+      "command": "tinyhost-tempmail",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/nsfw/anhmoe",
+      "command": "anhmoe",
+      "method": "GET",
+      "reason": "Respon galeri JSON (daftar link gambar), tidak dijadikan plugin"
+    },
+    {
+      "path": "/api/nsfw/asian-picture",
+      "command": "asian-picture",
+      "method": "GET",
+      "reason": "Respon galeri JSON (daftar link gambar), tidak dijadikan plugin"
+    },
+    {
+      "path": "/api/nsfw/sendbokep-stream",
+      "command": "sendbokep-stream",
+      "method": "GET",
+      "reason": "Helper stream bertanda tangan dari hasil sendbokep, bukan perintah mandiri"
+    },
+    {
+      "path": "/api/nsfw/yandere",
+      "command": "yandere",
+      "method": "GET",
+      "reason": "Respon galeri JSON (daftar link gambar), tidak dijadikan plugin"
+    },
+    {
+      "path": "/api/search/pinterest-cookie",
+      "command": "search-pinterest-cookie",
+      "method": "POST",
+      "reason": "Butuh parameter cookie, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/akunlama",
+      "command": "akunlama",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempik-create",
+      "command": "tempik-create",
+      "method": "POST",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempik-inbox",
+      "command": "tempik-inbox",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/bypass-cf",
+      "command": "bypass-cf",
+      "method": "POST",
+      "reason": "Solver captcha / bypass token, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/bypass-token",
+      "command": "bypass-token",
+      "method": "POST",
+      "reason": "Solver captcha / bypass token, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempmail-create",
+      "command": "tempmail-create",
+      "method": "POST",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempmail-inbox",
+      "command": "tempmail-inbox",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempmail-read",
+      "command": "tempmail-read",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/hok-guest",
+      "command": "hok-guest",
+      "method": "GET",
+      "reason": "Farming akun, bukan plugin user biasa"
+    },
+    {
+      "path": "/api/tools/tempmail-disposable",
+      "command": "tools-tempmail-disposable",
+      "method": "GET",
+      "reason": "Farming tempmail, bukan plugin user biasa"
+    }
+  ]
+}

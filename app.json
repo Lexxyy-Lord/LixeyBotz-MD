@@ -1,0 +1,12 @@
+{
+  "name": "LixeyBotz",
+  "description": "WhatsApp Bot dengan API Lixey",
+  "repository": "https://api.lixey.app",
+  "logo": "https://api.lixey.app",
+  "keywords": [
+    "whatsapp-bot",
+    "lixeybotz",
+    "lixey",
+    "zapo-js"
+  ]
+}

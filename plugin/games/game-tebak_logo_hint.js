@@ -1,0 +1,14 @@
+let handler = async (m, { conn }) => {
+    conn.tebaklogo = conn.tebaklogo ? conn.tebaklogo : {}
+    let id = m.chat
+    if (!(id in conn.tebaklogo)) throw "Belum ada soal di chat ini!";
+    let json = conn.tebaklogo[id][1]
+    m.reply('```' + json.jawaban.replace(/[bcdfghjklmnpqrstvwxyz]/gi, '_') + '```\n*BALAS SOALNYA, BUKAN PESAN INI!*')
+}
+handler.command = /^lgo$/i
+
+handler.limit = true
+
+handler.help = ['lgo']
+handler.tags = ['game']
+export default handler

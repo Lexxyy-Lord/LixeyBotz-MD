@@ -1,0 +1,20 @@
+let handler = async (m, { conn, args }) => {
+	let list = Object.entries(global.db.data.users)
+	const fallback = Number(global.limitHarian || global.limitAwal || 50)
+	let lim = !args || !args[0] ? fallback : isNumber(args[0]) ? parseInt(args[0]) : fallback
+	lim = Math.max(1, lim)
+	list.map(([user, data], i) => (Number(data.limit = lim)))
+		conn.reply(m.chat, `*Limit berhasil direset ${lim} / user*`, m)
+}
+handler.help = ['limit'].map(v => 'reset' + v)
+handler.tags = ['owner']
+handler.command = /^(resetlimit|risetlimit)$/i
+
+handler.owner = true
+
+export default handler
+
+function isNumber(x = 0) {
+  x = parseInt(x)
+  return !isNaN(x) && typeof x == 'number'
+}
