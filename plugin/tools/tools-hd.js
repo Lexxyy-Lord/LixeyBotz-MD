@@ -15,9 +15,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['hd', 'hd2', 'hd3','removebg','nobg']
+handler.help = ['hd', 'hd2', 'hd3']
 handler.tags = ['tools', 'premium']
-handler.command = handler.help = ['hd', 'hd2', 'hd3','removebg','nobg']
+handler.command = handler.help = ['hd', 'hd2', 'hd3']
 
 
 handler.limit = 25

@@ -73,7 +73,7 @@ let handler = async (m, ctx) => {
 
 handler.help = ["tools-removebg <file>"]
 handler.tags = ["tools","premium"]
-handler.command = ["tools-removebg"]
+handler.command = ["tools-removebg","removebg","nobg","remove-background"]
 handler.limit = 25
 handler.premium = true
 handler.lixeyGenerated = true

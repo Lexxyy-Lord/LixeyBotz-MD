@@ -12,6 +12,8 @@ import {
     limitDeniedMessage,
     premiumDeniedMessage,
 } from './lib/premium.js'
+import { kirimSistem } from './lib/systemMsg.js'
+import { mediaUrlOtomatis } from './lib/autoMedia.js'
 
 const restoredGlobalOptions = new Set()
 const groupOnlyNoticeInFlight = new Set()
@@ -1259,7 +1261,7 @@ Jika butuh bantuan, hubungi owner.`,
                         continue
                     }
                     if (plugin.premium && !isPrems) { // Premium
-                        this.reply(m.chat, premiumDeniedMessage(usedPrefix), m)
+                        await kirimSistem(this, m.chat, 'premium', '👑 PREMIUM', 'Fitur ini khusus premium.', `Ketik ${usedPrefix}buyprem buat upgrade.`, m)
                         continue
                     }
                     if (plugin.group && !m.isGroup) { // Group Only
@@ -1296,16 +1298,15 @@ Jika butuh bantuan, hubungi owner.`,
                     else m.exp += xp
                     const limitNeed = limitCost(plugin)
                     if (!isPrems && limitNeed > 0 && (Number(global.db.data.users[m.sender].limit) || 0) < limitNeed) {
-                        this.reply(m.chat, limitDeniedMessage({
-                            cost: limitNeed,
-                            remaining: global.db.data.users[m.sender].limit,
-                            usedPrefix,
-                        }), m)
+                        await kirimSistem(this, m.chat, 'limit-habis', '⏳ LIMIT HABIS', 'Limit harian kamu sudah habis.', `Ketik ${usedPrefix}buyprem buat tanpa limit.`, m)
                         continue
                     }
                     if (plugin.level > _user.level) {
                         this.reply(m.chat, `diperlukan level ${plugin.level} untuk menggunakan perintah ini. Level kamu ${_user.level}\m gunakan .levelup untuk menaikan level!`, m)
                         continue // If the level has not been reached
+                    }
+                    if (!/https?:\/\//i.test(text)) {
+                        try { const u = await mediaUrlOtomatis(m); if (u) { m.mediaUrl = u; if (!text.trim()) { text = u; args = [u]; _args = [u] } } } catch {}
                     }
                     let extra = {
                         match,
