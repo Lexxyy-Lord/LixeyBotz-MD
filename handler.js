@@ -14,6 +14,7 @@ import {
 } from './lib/premium.js'
 import { kirimSistem } from './lib/systemMsg.js'
 import { mediaUrlOtomatis } from './lib/autoMedia.js'
+import { uploadChoice } from './lib/uploadAll.js'
 
 const restoredGlobalOptions = new Set()
 const groupOnlyNoticeInFlight = new Set()
@@ -1088,6 +1089,21 @@ Jika butuh bantuan, hubungi owner.`,
             }
             if (opts['swonly'] && m.chat !== 'status@broadcast') return
             if (typeof m.text !== 'string') m.text = ''
+            if (/^[1-6]$/.test(m.text.trim()) && global.tourlPending?.[m.chat + '|' + m.sender]) {
+                const pending = global.tourlPending[m.chat + '|' + m.sender]
+                delete global.tourlPending[m.chat + '|' + m.sender]
+                if (Date.now() - pending.at < 5 * 60 * 1000) {
+                    await this.reply(m.chat, 'Tunggu sedang di proses...', m)
+                    try {
+                        const media = pending.media || await pending.q.download()
+                        let r
+                        try { r = await uploadChoice(media, Number(m.text.trim()) - 1) }
+                        catch { r = await uploadChoice(media, 1) }
+                        await this.reply(m.chat, `${r.name} (${r.expired}):\n${r.url}\n\n${media.length} Byte(s)`, m)
+                    } catch (e) { await this.reply(m.chat, 'Upload gagal: ' + (e.message || e), m) }
+                    return
+                }
+            }
             if (opts['queque'] && m.text) {
                 this.msgqueque.push(m.id || m.key.id)
                 await delay(this.msgqueque.length * 1000)
